@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use BRACE, please cite the accompanying paper."
+type: software
+title: "BRACE: A Sample-wise Benefit-aware Routing Framework for Agentic Collaborative Evidence in CTR Prediction"
+version: 0.2.1
+date-released: 2026-12-12
+url: "https://github.com/Ygier/BRACE"
+authors:
+  - family-names: Chen
+    given-names: Ziyun
+  - family-names: Wang
+    given-names: Yuhan
+  - family-names: Zheng
+    given-names: Junchao
+  - family-names: Xie
+    given-names: Qing
+  - family-names: Li
+    given-names: Lin
+  - family-names: Liu
+    given-names: Yongjian

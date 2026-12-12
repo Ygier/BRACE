@@ -1,0 +1,3 @@
+"""Agent-enhanced CTR prediction pipeline package."""
+
+__version__ = "0.2.1"

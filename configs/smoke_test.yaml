@@ -1,0 +1,84 @@
+seed: 2026
+splits:
+  - calib_train
+  - val
+  - test
+
+dataset:
+  name: smoke_synthetic
+  users_csv: ${BRACE_RUN_DIR}/synthetic/users.csv
+  items_csv: ${BRACE_RUN_DIR}/synthetic/items.csv
+  interactions_csv: ${BRACE_RUN_DIR}/synthetic/interactions.csv
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  calib_ratio: 0.35
+  rating_threshold: 4.0
+  min_user_train_samples: 2
+
+paths:
+  processed_dir: ${BRACE_RUN_DIR}/data/processed/smoke
+  graph_dir: ${BRACE_RUN_DIR}/data/graphs/smoke
+  path_dir: ${BRACE_RUN_DIR}/data/paths/smoke
+  agent_output_dir: ${BRACE_RUN_DIR}/data/agent_outputs/smoke
+  prediction_dir: ${BRACE_RUN_DIR}/outputs/predictions/smoke
+  checkpoint_dir: ${BRACE_RUN_DIR}/outputs/checkpoints/smoke
+  router_dir: ${BRACE_RUN_DIR}/data/router/smoke
+  report_dir: ${BRACE_RUN_DIR}/outputs/reports/smoke
+
+base_ctr:
+  embedding_dim: 8
+  hidden_units: [16, 8]
+  dropout: 0.05
+  learning_rate: 0.01
+  batch_size: 8
+  epochs: 3
+  patience: 3
+  device: cpu
+  show_progress: false
+  monitor_metric: logloss
+
+graph:
+  similarity_top_k: 5
+
+paths_config:
+  top_m_support: 3
+  top_k_conflict: 3
+
+agent:
+  backend: mock
+
+calibrator:
+  max_iter: 1000
+
+oof_router_labels:
+  n_splits: 3
+  random_seed: 2026
+  margin: 0.0
+  cost_base: 0.0
+  cost_light: 1.0
+  cost_full: 2.0
+  lambda_cost: 0.0
+  max_iter: 1000
+
+router_sft:
+  assistant_format: minimal_json
+  balance_strategy: none
+  margin: 0.0
+  model_name_or_path: ${LLM_MODEL_PATH}
+  adapter_dir: ${BRACE_RUN_DIR}/outputs/checkpoints/smoke/llm_router_adapter
+  train_jsonl: ${BRACE_RUN_DIR}/data/router/smoke/sft/router_train_sft.jsonl
+  max_seq_length: 512
+  max_new_tokens: 32
+  batch_size: 1
+  load_in_4bit: true
+
+costs:
+  evidence_agent_calls:
+    base_only: 0.0
+    light_agent: 2.0
+    full_agent: 3.0
+  total_llm_calls:
+    base_only: 1.0
+    light_agent: 3.0
+    full_agent: 4.0

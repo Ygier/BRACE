@@ -1,0 +1,96 @@
+seed: 2026
+splits: [calib_train, val, test]
+
+dataset:
+  name: ml100k
+  users_csv: data/ml100k/users.csv
+  items_csv: data/ml100k/items.csv
+  interactions_csv: data/ml100k/interactions.csv
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  calib_ratio: 0.15
+  rating_threshold: 4.0
+  min_user_train_samples: 2
+
+paths:
+  processed_dir: runs/ml100k/data/processed
+  graph_dir: runs/ml100k/data/graphs
+  path_dir: runs/ml100k/data/paths
+  agent_output_dir: runs/ml100k/data/agent_outputs
+  prediction_dir: runs/ml100k/outputs/predictions
+  checkpoint_dir: runs/ml100k/outputs/checkpoints
+  router_dir: runs/ml100k/data/router
+  report_dir: runs/ml100k/outputs/reports
+
+base_ctr:
+  embedding_dim: 16
+  hidden_units: [64, 32]
+  dropout: 0.2
+  learning_rate: 0.001
+  batch_size: 256
+  epochs: 30
+  patience: 5
+  max_history_len: 50
+  device: cuda
+  show_progress: true
+  monitor_metric: auc
+
+graph:
+  similarity_top_k: 50
+
+paths_config:
+  top_m_support: 5
+  top_k_conflict: 5
+
+agent:
+  mode: llm
+  model_path: ${LLM_MODEL_PATH}
+  max_new_tokens: 512
+  temperature: 0.0
+  do_sample: false
+  backend: transformers
+
+calibrator:
+  max_iter: 1000
+
+oof_router_labels:
+  n_splits: 5
+  random_seed: 2026
+  margin: 0.0
+  cost_base: 0.0
+  cost_light: 1.0
+  cost_full: 2.0
+  lambda_cost: 0.0
+  max_iter: 1000
+
+router_sft:
+  assistant_format: minimal_json
+  balance_strategy: none
+  oversample_base: 1.0
+  oversample_light: 1.0
+  oversample_full: 1.0
+  margin: 0.0
+  model_name_or_path: ${LLM_MODEL_PATH}
+  adapter_dir: runs/ml100k/outputs/checkpoints/llm_router_adapter
+  train_jsonl: runs/ml100k/data/router/sft/router_train_sft.jsonl
+  max_seq_length: 1024
+  max_new_tokens: 64
+  batch_size: 1
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  load_in_4bit: true
+  fp16: true
+  bf16: false
+
+costs:
+  evidence_agent_calls:
+    base_only: 0.0
+    light_agent: 2.0
+    full_agent: 3.0
+  total_llm_calls:
+    base_only: 1.0
+    light_agent: 3.0
+    full_agent: 4.0

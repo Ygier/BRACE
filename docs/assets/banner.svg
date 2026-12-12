@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="285" viewBox="0 0 1200 285" role="img" aria-labelledby="title desc">
+<title id="title">BRACE — Benefit-aware reasoning for calibrated CTR prediction</title>
+<desc id="desc">The BRACE minimal reproduction implementation featuring train-only collaborative evidence, cross-fitted benefit supervision and conditional reasoning.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#0c172c"/><stop offset="1" stop-color="#193652"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#66e2c5"/><stop offset="1" stop-color="#99bffa"/></linearGradient>
+</defs>
+<rect width="1200" height="285" rx="20" fill="url(#bg)"/>
+<g fill="none" stroke="#75b9ca" opacity=".12"><circle cx="1070" cy="125" r="170"/><circle cx="1070" cy="125" r="125"/><circle cx="1070" cy="125" r="80"/><path d="M800 0L1200 285M880 0L1200 220M960 0L1200 155"/></g>
+<rect x="44" y="39" width="4" height="155" rx="2" fill="url(#accent)"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="69" y="58" font-size="12" font-weight="bold" letter-spacing="3" fill="#8fc9d2">BENEFIT-AWARE AGENTIC INFERENCE</text>
+<text x="63" y="143" font-size="86" font-weight="bold" letter-spacing="-3" fill="#ffffff">BRACE</text>
+<text x="69" y="181" font-size="20" fill="#d6e5ef">Reason where it helps. Calibrate what it means.</text>
+<g font-size="11" font-weight="bold" letter-spacing="1.1" fill="#d7e9ef">
+<rect x="69" y="215" width="179" height="29" rx="14.5" fill="#244357"/>
+<text x="86" y="234">TRAIN-ONLY EVIDENCE</text>
+<rect x="261" y="215" width="203" height="29" rx="14.5" fill="#244357"/>
+<text x="278" y="234">CROSS-FITTED BENEFITS</text>
+<rect x="477" y="215" width="195" height="29" rx="14.5" fill="#244357"/>
+<text x="494" y="234">CONDITIONAL REASONING</text>
+</g>
+<g transform="translate(820,80)">
+<path d="M0 60H58M100 60H158M200 60H258" stroke="#7bcfbf" stroke-width="2"/>
+<circle cx="0" cy="60" r="23" fill="#244357" stroke="#7bcfbf"/>
+<rect x="58" y="34" width="55" height="52" rx="10" fill="#315875" stroke="#a1bfeb"/>
+<circle cx="180" cy="60" r="23" fill="#244357" stroke="#7bcfbf"/>
+<circle cx="270" cy="60" r="23" fill="#315875" stroke="#a1bfeb"/>
+<g text-anchor="middle" font-size="12" fill="#edf8fa"><text x="0" y="65">x</text><text x="85" y="65">route</text><text x="180" y="65">e</text><text x="270" y="65">p</text></g>
+<text x="55" y="115" font-size="12" fill="#b7cedd">Select · Reason · Calibrate</text>
+</g>
+</g>
+</svg>

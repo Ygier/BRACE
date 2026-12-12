@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brace-ctr"
+version = "0.2.1"
+description = "Benefit-aware Routing for Agentic Collaborative Evidence in CTR Prediction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "BRACE Authors"}]
+dependencies = [
+  "numpy>=1.24,<2", "pandas>=2.0,<3", "scikit-learn>=1.3,<1.8",
+  "PyYAML>=6,<7", "fastparquet>=2024.2", "torch>=1.12,<2.6", "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+llm = ["torch>=2.1,<2.6", "transformers==4.44.2", "accelerate==0.33.0", "peft==0.13.2", "bitsandbytes>=0.43,<0.45"]
+dev = ["pytest>=7.4,<9"]
+
+[project.urls]
+Repository = "https://github.com/Ygier/BRACE"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,74 @@
+{
+  "version": "0.2.1",
+  "date": "2026-12-12",
+  "environment": "AgentCTR",
+  "python": "3.10.19",
+  "dependencies_tested": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "torch": "1.12.1+cu113",
+    "fastparquet": "2026.3.0",
+    "PyYAML": "6.0.3",
+    "pytest": "8.4.2"
+  },
+  "checks": {
+    "unit_tests": {
+      "passed": 43,
+      "failed": 0
+    },
+    "runtime_synthetic_cpu_pipeline": "passed",
+    "call_cost_normalization": "passed; BRACE includes one router call per impression; uniform All-Full uses three evidence calls and no router",
+    "router_prompt_field_isolation": "passed; shared pre-action allowlist excludes outcomes and permits natural-language metadata containing label",
+    "selected_agent_cli_execution": {
+      "base_only": "passed (0 evidence calls per impression)",
+      "light_agent": "passed (2 evidence calls per impression)",
+      "full_agent": "passed (3 evidence calls per impression)"
+    },
+    "calibration_vs_deployment_score_consistency": "passed for Light and Full with mock evidence, tolerance 1e-12",
+    "full_config_dry_runs": [
+      "full_ml100k.yaml",
+      "full_ciaodvd.yaml",
+      "full_amazon_dm.yaml"
+    ],
+    "wheel_build_without_network": "passed",
+    "source_syntax": "passed",
+    "document_local_links": "passed",
+    "local_svg_render_review": "passed"
+  },
+  "distribution": {
+    "static_sample_files": 0,
+    "real_dataset_records": 0,
+    "cached_agent_records": 0,
+    "model_checkpoints": 0,
+    "empirical_result_tables": 0,
+    "synthetic_test_inputs": "Generated procedurally at runtime; source tests contain synthetic constants only."
+  },
+  "not_executed": [
+    "Real-weight LLM evidence generation",
+    "GPU router SFT",
+    "Real-dataset multi-seed paper-table reproduction",
+    "Hosted GitHub Actions"
+  ],
+  "paper": {
+    "title": "BRACE: A Sample-wise Benefit-aware Routing Framework for Agentic Collaborative Evidence in CTR Prediction",
+    "source_pdf_sha256": "1b910e56d0773c5a9dd3493403776a6a4bafffa1c840d090d2a6d482672b40e9"
+  },
+  "design_contracts": [
+    "Train_base-only observed graph edges and positive-neighborhood Jaccard links.",
+    "Path strengths equal products of their actual displayed edges.",
+    "Light and Full use separately generated action evidence and action-specific calibration.",
+    "Agent execution flags reflect actual branch evidence, not prior rule-routing flags.",
+    "OOF calibration outcomes supervise pre-action routing inputs only.",
+    "Backbone hidden features and all selected path statistics are preserved.",
+    "Assistant-only SFT masking reserves the complete action target.",
+    "Constrained action likelihood argmax precedes actual selected-agent execution.",
+    "Held-out outcomes are joined for evaluation after predictions."
+  ],
+  "implementation_settings": [
+    "Deterministic evidence synthesis",
+    "Logistic action calibrators",
+    "32-coordinate hidden-feature schema",
+    "Explicit configurable OOF and LoRA defaults"
+  ]
+}
